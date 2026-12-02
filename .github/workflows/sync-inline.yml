@@ -1,0 +1,70 @@
+name: Sync banad & strip xunlei
+
+# 单文件版：不依赖仓库里任何其它脚本，直接在 GitHub 网页上新建这个文件即可。
+# 每 6 小时拉一次上游三个规则文件 → 删掉所有含 xunlei.com 的行 → 重算条数 → 自动提交。
+on:
+  schedule:
+    - cron: '23 */6 * * *'   # UTC 时间，北京时间 = UTC+8，即每天 08:23/14:23/20:23/02:23
+  workflow_dispatch:          # 也可以在 Actions 页面手动点 Run workflow
+
+permissions:
+  contents: write             # 必须：否则最后一步 git push 会 403
+
+concurrency:
+  group: sync-banad
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch upstream and strip xunlei rules
+        run: |
+          set -euo pipefail
+          BASE="https://raw.githubusercontent.com/damengzhu/banad/main"
+
+          for f in dnslist.txt hosts.txt jiekouAD.txt; do
+            curl -fsSL --retry 3 --retry-delay 3 --max-time 60 "$BASE/$f" -o "new-$f"
+            test -s "new-$f"
+          done
+
+          # 删除所有含 xunlei.com 的规则行（dnslist / jiekouAD 是 ||xxx^ 格式，hosts 是 0.0.0.0 xxx 格式）
+          for f in dnslist.txt hosts.txt jiekouAD.txt; do
+            sed -i '/xunlei\.com/d' "new-$f"
+          done
+
+          # 重算头部条数，避免和上游的数字对不上
+          n=$(grep -c '^||' "new-dnslist.txt" || true);        sed -i "s/^! Total Count:.*/! Total Count: ${n:-0}/" "new-dnslist.txt"
+          n=$(grep -cE '^0\.0\.0\.0' "new-hosts.txt" || true);  sed -i "s/^# Total Count:.*/# Total Count: ${n:-0}/" "new-hosts.txt"
+          n=$(grep -vc '^!' "new-jiekouAD.txt" || true);        sed -i "s/^! Total Count:.*/! Total Count: ${n:-0}/" "new-jiekouAD.txt"
+
+          mv "new-dnslist.txt" dnslist.txt
+          mv "new-hosts.txt" hosts.txt
+          mv "new-jiekouAD.txt" jiekouAD.txt
+
+          echo "dnslist 规则数: $(grep -c '^||' dnslist.txt || true)"
+          echo "hosts  规则数: $(grep -cE '^0\.0\.0\.0' hosts.txt || true)"
+
+      - name: Guard - fail if xunlei still present
+        run: |
+          if grep -qi 'xunlei' dnslist.txt hosts.txt jiekouAD.txt; then
+            echo "::error::过滤失败，仍存在 xunlei 规则"
+            grep -in 'xunlei' dnslist.txt hosts.txt jiekouAD.txt || true
+            exit 1
+          fi
+
+      - name: Commit and push when changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet --exit-code; then
+            echo "上游无变化，跳过提交"
+            exit 0
+          fi
+          git add dnslist.txt hosts.txt jiekouAD.txt
+          git commit -m "sync: upstream $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M:%S')（北京时间），已剔除 xunlei"
+          git push
