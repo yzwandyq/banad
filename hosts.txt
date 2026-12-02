@@ -2,7 +2,7 @@
 # Homepage: https://github.com/damengzhu/banad
 # by: 酷安@大萌主
 # Version: 20261202110143
-# Total Count: 4538
+# Total Count: 4532
 # Update Time: 2026-12-02 11:01:43（北京时间）
 127.0.0.1 localhost
 ::1 localhost
@@ -374,7 +374,6 @@
 0.0.0.0 advertising.apple.com
 0.0.0.0 advertising.yahoo.com
 0.0.0.0 advertising.yandex.ru
-0.0.0.0 advertpay-vip-ssl.xunlei.com
 0.0.0.0 advice-ads.s3.amazonaws.com
 0.0.0.0 adx-open-service.youku.com
 0.0.0.0 adx.ads.oppomobile.com
@@ -481,7 +480,6 @@
 0.0.0.0 api-access.pangolin-sdk-toutiao1.com
 0.0.0.0 api-adservices.apple.com
 0.0.0.0 api-htp.beizi.biz
-0.0.0.0 api-shoulei-ssl.xunlei.com
 0.0.0.0 api.06fgej.com
 0.0.0.0 api.1101yh.com
 0.0.0.0 api.36dfsa.com
@@ -2122,7 +2120,6 @@
 0.0.0.0 kklpe.xyz
 0.0.0.0 kklq05121p0i.com
 0.0.0.0 kkmbbvz.xyz
-0.0.0.0 kkpgv2.xunlei.com
 0.0.0.0 kkylx.xyz
 0.0.0.0 kl.67it.com
 0.0.0.0 kl.yditweb.cn
@@ -3305,7 +3302,6 @@
 0.0.0.0 sncop.uioozpxq.com
 0.0.0.0 sntcbhv.com
 0.0.0.0 so.clzgd.com
-0.0.0.0 soa-vip-ssl.xunlei.com
 0.0.0.0 sobakenchmaphk.com
 0.0.0.0 sofire.baidu.com
 0.0.0.0 sogo.uc.continuefaf.top
@@ -3339,7 +3335,6 @@
 0.0.0.0 stadig.ifeng.com
 0.0.0.0 starttui.xyz
 0.0.0.0 stat.cnmo.com
-0.0.0.0 stat.download.xunlei.com
 0.0.0.0 stat.ea3w.com
 0.0.0.0 stat.game.yy.com
 0.0.0.0 stat.hebnews.cn
@@ -3658,7 +3653,6 @@
 0.0.0.0 uo12.com
 0.0.0.0 uoosqk.xyz
 0.0.0.0 uopsawxst.cyou
-0.0.0.0 upgrade.xl9.xunlei.com
 0.0.0.0 uphzxdv.cn
 0.0.0.0 upload.luckyorange.net
 0.0.0.0 uporods.com

@@ -3,7 +3,7 @@
 ! Homepage: https://github.com/damengzhu/banad
 ! by: 酷安@大萌主
 ! Version: 20261202110143
-! Total Count: 4543
+! Total Count: 4537
 ! Update Time: 2026-12-02 11:01:43（北京时间）
 ||000123456789.online^
 ||000123456789.site^
@@ -374,7 +374,6 @@
 ||advertising.apple.com^
 ||advertising.yahoo.com^
 ||advertising.yandex.ru^
-||advertpay-vip-ssl.xunlei.com^
 ||advice-ads.s3.amazonaws.com^
 ||adx-open-service.youku.com^
 ||adx.ads.oppomobile.com^
@@ -481,7 +480,6 @@
 ||api-access.pangolin-sdk-toutiao1.com^
 ||api-adservices.apple.com^
 ||api-htp.beizi.biz^
-||api-shoulei-ssl.xunlei.com^
 ||api.06fgej.com^
 ||api.1101yh.com^
 ||api.36dfsa.com^
@@ -2127,7 +2125,6 @@
 ||kklpe.xyz^
 ||kklq05121p0i.com^
 ||kkmbbvz.xyz^
-||kkpgv2.xunlei.com^
 ||kkylx.xyz^
 ||kl.67it.com^
 ||kl.yditweb.cn^
@@ -3313,7 +3310,6 @@
 ||sncop.uioozpxq.com^
 ||sntcbhv.com^
 ||so.clzgd.com^
-||soa-vip-ssl.xunlei.com^
 ||sobakenchmaphk.com^
 ||sofire.baidu.com^
 ||sogo.uc.continuefaf.top^
@@ -3347,7 +3343,6 @@
 ||stadig.ifeng.com^
 ||starttui.xyz^
 ||stat.cnmo.com^
-||stat.download.xunlei.com^
 ||stat.ea3w.com^
 ||stat.game.yy.com^
 ||stat.hebnews.cn^
@@ -3668,7 +3663,6 @@
 ||uo12.com^
 ||uoosqk.xyz^
 ||uopsawxst.cyou^
-||upgrade.xl9.xunlei.com^
 ||uphzxdv.cn^
 ||upload.luckyorange.net^
 ||uporods.com^

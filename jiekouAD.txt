@@ -3,7 +3,7 @@
 ! Homepage: https://github.com/damengzhu/banad
 ! Update Time: 2026-12-02 11:01:43（北京时间）
 ! Version: 20261202110143
-! Total Count: 5930
+! Total Count: 5924
 ! by: 酷安@大萌主
 ! domain name
 ||usnorbert.com^
@@ -2268,7 +2268,6 @@
 ||kjvaqbyebqarl.top^
 ||kklpe.xyz^
 ||kkmbbvz.xyz^
-||kkpgv2.xunlei.com^
 ||kkylx.xyz^
 ||kl.yditweb.cn^
 ||kl91ccp.com^
@@ -3321,7 +3320,6 @@
 ||stadig.ifeng.com^
 ||starttui.xyz^
 ||stat.cnmo.com^
-||stat.download.xunlei.com^
 ||stat.ea3w.com^
 ||stat.game.yy.com^
 ||stat.hebnews.cn^
@@ -4439,18 +4437,14 @@
 ||biz.weibo.com^
 ||sdkapp.uve.weibo.com^
 ||conf.hpplay.cn^
-||api-shoulei-ssl.xunlei.com^
 ||aiclk.com^
 ||adkwai.com^
-||upgrade.xl9.xunlei.com^
 ||adapi.izuiyou.com^
 ||adstat.izuiyou.com^
-||advertpay-vip-ssl.xunlei.com^
 ||qqdata.ab.qq.com^
 ||qappcenterv6.3g.qq.com^
 ||adash.man.aliyuncs.com^
 ||norma-external-collect.meizu.com^
-||soa-vip-ssl.xunlei.com^
 ||fumiad.dxys.pro^
 ||yun-hl.3g.qq.com^
 ||ad-display.wikawika.xyz^
