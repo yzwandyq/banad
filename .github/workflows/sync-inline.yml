@@ -57,14 +57,28 @@ jobs:
             exit 1
           fi
 
+      - name: Sentinel - 删除复活的上游工作流/脚本
+        run: |
+          set -euo pipefail
+          killed=0
+          for f in .github/workflows/push.yml make.sh manual-update.sh; do
+            if [ -e "$f" ]; then
+              git rm -q "$f" && echo "已移除复活文件: $f"
+              killed=1
+            fi
+          done
+          if [ "$killed" = "1" ]; then
+            echo "SENTINEL=1" >> "$GITHUB_ENV"
+          fi
+
       - name: Commit and push when changed
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet --exit-code; then
+          if [ -z "$(git status --porcelain)" ]; then
             echo "上游无变化，跳过提交"
             exit 0
           fi
-          git add dnslist.txt hosts.txt jiekouAD.txt
-          git commit -m "sync: upstream $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M:%S')（北京时间），已剔除 xunlei"
+          git add -A
+          git commit -m "sync: upstream $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M:%S')（北京时间），已剔除 xunlei${SENTINEL:+，并清理复活文件}"
           git push
